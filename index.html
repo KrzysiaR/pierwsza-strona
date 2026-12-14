@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krzysia – strony internetowe i automatyzacje dla małych firm | cała Polska online</title>
+  <meta name="description" content="Tworzę strony internetowe i automatyzacje dla małych firm z całej Polski – wszystko online. Rezerwacje, maile, wizytówka w Google. Nie musisz znać się na technologii.">
+  <style>
+    :root {
+      --ciemny: #1a1423;
+      --fiolet: #6d28d9;
+      --roz: #db2777;
+      --jasny: #faf7ff;
+      --szary: #6b6475;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ciemny);
+      background: var(--jasny);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* MENU */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 6%;
+      background: rgba(26, 20, 35, 0.92);
+      backdrop-filter: blur(6px);
+      color: #fff;
+    }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+    .logo span { color: #f472b6; }
+    nav ul { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
+    nav a { text-decoration: none; font-size: 15px; opacity: 0.85; }
+    nav a:hover { opacity: 1; color: #f472b6; }
+
+    /* GÓRA STRONY */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 6%;
+      color: #fff;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(219, 39, 119, 0.55), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(109, 40, 217, 0.7), transparent 50%),
+        var(--ciemny);
+    }
+    .hero .mala { color: #f9a8d4; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 68px); line-height: 1.1; margin: 15px 0; max-width: 900px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg, #f472b6, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { font-size: 20px; max-width: 650px; opacity: 0.9; }
+    .przyciski { margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-glowny { background: linear-gradient(90deg, var(--roz), var(--fiolet)); color: #fff; }
+    .btn-drugi { border: 2px solid rgba(255, 255, 255, 0.5); color: #fff; }
+
+    /* LICZBY */
+    .liczby {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 50px;
+    }
+    .liczby div { min-width: 140px; }
+    .liczby strong {
+      display: block;
+      font-size: 42px;
+      line-height: 1;
+      background: linear-gradient(90deg, #f472b6, #a78bfa);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .liczby span { font-size: 15px; opacity: 0.8; }
+
+    /* SEKCJE */
+    section { padding: 90px 6%; }
+    .naglowek { text-align: center; max-width: 700px; margin: 0 auto 50px; }
+    .naglowek .mala { color: var(--roz); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; }
+    .naglowek h2 { font-size: 38px; margin: 10px 0; }
+    .naglowek p { color: var(--szary); }
+
+    /* BRZMI ZNAJOMO */
+    .problemy {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .problem {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.07);
+    }
+    .problem .zle { color: var(--szary); font-style: italic; }
+    .problem .dobrze { margin-top: 8px; font-weight: 600; }
+    .problem .dobrze::before { content: "→ "; color: var(--roz); }
+    .uspokojenie {
+      max-width: 800px;
+      margin: 50px auto 0;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .uspokojenie span { color: var(--roz); }
+
+    /* USŁUGI */
+    .biale { background: #fff; }
+    .uslugi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .usluga {
+      background: var(--jasny);
+      border-radius: 20px;
+      padding: 30px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .usluga:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(109, 40, 217, 0.15); }
+    .ikona {
+      width: 60px; height: 60px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fce7f3, #ede9fe);
+      margin-bottom: 15px;
+    }
+    .usluga h3 { margin: 0 0 10px; }
+    .usluga p { color: var(--szary); margin: 0; }
+
+    /* DODATEK: ZDJĘCIA W ŁÓDZKIM */
+    .dodatek {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 40px;
+      align-items: center;
+      background: #fff;
+      border: 2px dashed #f9a8d4;
+      border-radius: 24px;
+      padding: 40px;
+    }
+    .dodatek-obraz {
+      aspect-ratio: 1;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--roz), var(--fiolet));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .odznaka {
+      display: inline-block;
+      background: #fce7f3;
+      color: var(--roz);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+    .dodatek h2 { font-size: 30px; margin: 12px 0; }
+    .dodatek p { color: var(--szary); margin: 0 0 10px; }
+
+    /* JAK DZIAŁAM */
+    .ciemna { background: var(--ciemny); color: #fff; }
+    .ciemna .naglowek p { color: #c4b5d6; }
+    .kroki {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      max-width: 1150px;
+      margin: 0 auto;
+      counter-reset: krok;
+    }
+    .krok {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 30px 25px;
+    }
+    .krok::before {
+      counter-increment: krok;
+      content: "0" counter(krok);
+      font-size: 42px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #f472b6, #a78bfa);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .krok h3 { margin: 5px 0 8px; }
+    .krok p { color: #c4b5d6; margin: 0; }
+
+    /* O MNIE */
+    .o-mnie {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .portret {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--roz), var(--fiolet));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 110px;
+      font-weight: 800;
+      box-shadow: 0 18px 40px rgba(109, 40, 217, 0.25);
+    }
+    .o-mnie h2 { font-size: 36px; margin-top: 0; }
+    .o-mnie p { color: var(--szary); }
+    .cytat {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ciemny) !important;
+      border-left: 5px solid var(--roz);
+      padding-left: 20px;
+    }
+
+    /* FAQ */
+    .faq { max-width: 800px; margin: 0 auto; }
+    details {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.06);
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--szary); margin: 12px 0 0; }
+
+    /* KONTAKT */
+    .kontakt {
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--fiolet), var(--roz));
+    }
+    .kontakt h2 { font-size: 40px; margin: 0 0 10px; }
+    .kontakt p { font-size: 19px; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+    .kontakt .btn { background: #fff; color: var(--fiolet); font-size: 22px; }
+    .kontakt .osoba { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+    .kontakt .info { font-size: 15px; opacity: 0.85; margin-top: 25px; }
+
+    footer { text-align: center; padding: 25px; background: var(--ciemny); color: #a59bb3; font-size: 14px; }
+
+    @media (max-width: 750px) {
+      nav ul { display: none; }
+      .o-mnie, .dodatek { grid-template-columns: 1fr; text-align: center; }
+      .portret { margin: 0 auto; width: 200px; height: 200px; font-size: 80px; }
+      .dodatek-obraz { width: 160px; margin: 0 auto; }
+      .cytat { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Krzysia<span>.</span></div>
+    <ul>
+      <li><a href="#uslugi">Usługi</a></li>
+      <li><a href="#proces">Jak działam</a></li>
+      <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#faq">Pytania</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="mala">Strony internetowe · Automatyzacje · Cała Polska online</div>
+    <h1>Ty prowadzisz firmę.<br><em>Ja zajmę się całą resztą.</em></h1>
+    <p>
+      Tworzę strony internetowe i automatyzacje dla małych firm, dzięki którym
+      klienci łatwo Cię znajdą, sami się zapiszą, a Ty odzyskasz czas.
+      Nie musisz znać się na technologii – wystarczy, że powiesz, co Cię męczy.
+    </p>
+    <div class="przyciski">
+      <a class="btn btn-glowny" href="#kontakt">Porozmawiajmy</a>
+      <a class="btn btn-drugi" href="#uslugi">Zobacz, co robię</a>
+    </div>
+    <div class="liczby">
+      <div><strong>100%</strong><span>online – cała Polska</span></div>
+      <div><strong>1000+</strong><span>zrealizowanych sesji</span></div>
+      <div><strong>6 lat</strong><span>doświadczenia</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="naglowek">
+      <div class="mala">Brzmi znajomo?</div>
+      <h2>Ty mówisz problem – ja go rozwiązuję</h2>
+      <p>To najczęstsze rzeczy, z którymi zmagają się właściciele małych firm.</p>
+    </div>
+    <div class="problemy">
+      <div class="problem">
+        <div class="zle">„Nie mam strony internetowej.”</div>
+        <div class="dobrze">Tworzę nowoczesną stronę, która działa też na telefonie.</div>
+      </div>
+      <div class="problem">
+        <div class="zle">„Tonę w mailach i wiadomościach.”</div>
+        <div class="dobrze">Ustawiam automatyczne odpowiedzi i porządkuję skrzynkę.</div>
+      </div>
+      <div class="problem">
+        <div class="zle">„Zapisy klientów to chaos w zeszycie.”</div>
+        <div class="dobrze">Wdrażam system rezerwacji online – klienci zapisują się sami.</div>
+      </div>
+      <div class="problem">
+        <div class="zle">„Nowi klienci mnie nie znajdują.”</div>
+        <div class="dobrze">Zakładam wizytówkę w internecie i w Mapach Google.</div>
+      </div>
+      <div class="problem">
+        <div class="zle">„Klienci zapominają o wizytach.”</div>
+        <div class="dobrze">Ustawiam automatyczne przypomnienia SMS i e-mail.</div>
+      </div>
+      <div class="problem">
+        <div class="zle">„Nie znam się na AI i technologii.”</div>
+        <div class="dobrze">I nie musisz! Wszystko tłumaczę prostym językiem.</div>
+      </div>
+    </div>
+    <div class="uspokojenie">
+      O nic nie musisz się martwić – <span>biorę wszystko na siebie.</span>
+    </div>
+  </section>
+
+  <section id="uslugi" class="biale">
+    <div class="naglowek">
+      <div class="mala">Co robię</div>
+      <h2>Wszystko, czego potrzebuje Twoja firma w internecie</h2>
+      <p>Jedna osoba, która widzi całość – zamiast kilku różnych wykonawców.</p>
+    </div>
+    <div class="uslugi">
+      <div class="usluga">
+        <div class="ikona">💻</div>
+        <h3>Strony internetowe</h3>
+        <p>Nowoczesne, czytelne strony w spójnym stylu Twojej firmy, dobrze wyglądające na telefonie.</p>
+      </div>
+      <div class="usluga">
+        <div class="ikona">📅</div>
+        <h3>Rezerwacje online</h3>
+        <p>Klienci sami wybierają termin i zapisują się na wizytę – bez telefonów i zeszytu.</p>
+      </div>
+      <div class="usluga">
+        <div class="ikona">⚙️</div>
+        <h3>Automatyzacje</h3>
+        <p>Automatyczne maile, przypomnienia i odpowiedzi. Mniej papierologii, więcej czasu dla klientów.</p>
+      </div>
+      <div class="usluga">
+        <div class="ikona">📍</div>
+        <h3>Wizytówka w internecie</h3>
+        <p>Profil w Google i Mapach, dzięki któremu nowi klienci z okolicy łatwo Cię znajdą.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="dodatek">
+      <div class="dodatek-obraz">📸</div>
+      <div>
+        <span class="odznaka">Dodatek · województwo łódzkie</span>
+        <h2>Potrzebujesz zdjęć na stronę? Zrobię je u Ciebie</h2>
+        <p>
+          Jestem też fotografką z 6-letnim doświadczeniem i ponad 1000 sesji.
+          Jeśli Twoja firma jest w województwie łódzkim, przyjadę do Twojego
+          salonu czy pracowni i sfotografuję Cię przy pracy.
+        </p>
+        <p>
+          Firmy z innych części Polski – spokojnie! Pomogę dobrać zdjęcia
+          i podpowiem, jak samodzielnie zrobić dobre ujęcia telefonem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proces" class="ciemna">
+    <div class="naglowek">
+      <div class="mala">Jak działam</div>
+      <h2>Prosty proces, pełna opieka</h2>
+      <p>Wszystko załatwimy online – telefon, wideorozmowa i gotowe.</p>
+    </div>
+    <div class="kroki">
+      <div class="krok">
+        <h3>Rozmowa</h3>
+        <p>Opowiadasz o firmie i o tym, co zabiera Ci najwięcej czasu.</p>
+      </div>
+      <div class="krok">
+        <h3>Plan</h3>
+        <p>Proponuję konkretne rozwiązania i przygotowuję indywidualną wycenę.</p>
+      </div>
+      <div class="krok">
+        <h3>Strona</h3>
+        <p>Buduję stronę i wizytówkę w internecie, dzięki którym klienci Cię znajdą.</p>
+      </div>
+      <div class="krok">
+        <h3>Automatyzacje</h3>
+        <p>Podłączam rezerwacje, maile i przypomnienia. Ty tylko przyjmujesz klientów.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-mnie">
+    <div class="o-mnie">
+      <div class="portret">K</div>
+      <div>
+        <div class="naglowek" style="text-align:left; margin:0 0 10px;">
+          <div class="mala">O mnie</div>
+        </div>
+        <h2>Cześć, jestem Krzysia!</h2>
+        <p>
+          Od 6 lat jestem fotografką i mam za sobą
+          ponad 1000 sesji. Przez ten czas poznałam setki właścicieli małych firm
+          i zobaczyłam, z czym się zmagają: brak czasu, chaos w zapisach,
+          brak strony i zalew wiadomości.
+        </p>
+        <p>
+          Dlatego zajęłam się tworzeniem stron i automatyzacji. Dzięki temu rozumiem małe
+          firmy od środka – i wiem, jak ważny jest każdy
+          zaoszczędzony kwadrans.
+        </p>
+        <p class="cytat">„Ty mówisz, co Cię męczy. Ja to rozwiązuję.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="biale">
+    <div class="naglowek">
+      <div class="mala">Pytania</div>
+      <h2>Najczęstsze pytania</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Czy muszę znać się na stronach, AI albo technologii?</summary>
+        <p>Nie! Wystarczy, że opowiesz mi o swojej firmie. Wszystko techniczne biorę na siebie i tłumaczę prostym językiem.</p>
+      </details>
+      <details>
+        <summary>Gdzie działasz?</summary>
+        <p>W całej Polsce – strony i automatyzacje przygotowuję w całości online. Sesje zdjęciowe robię dodatkowo na terenie województwa łódzkiego.</p>
+      </details>
+      <details>
+        <summary>Nie mam żadnych zdjęć. Co wtedy?</summary>
+        <p>Jeśli jesteś z województwa łódzkiego, przyjadę i zrobię sesję w Twoim miejscu pracy. Jeśli z innej części Polski – pomogę dobrać zdjęcia i podpowiem, jak zrobić dobre ujęcia telefonem.</p>
+      </details>
+      <details>
+        <summary>Czy muszę zamówić wszystko naraz?</summary>
+        <p>Nie. Możesz zacząć od jednej rzeczy, np. od strony albo systemu rezerwacji, a resztę dodać później.</p>
+      </details>
+      <details>
+        <summary>Ile to kosztuje?</summary>
+        <p>Każda firma ma inne potrzeby, dlatego przygotowuję wycenę indywidualną. Zadzwoń, porozmawiamy i zaproponuję najlepsze rozwiązanie.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="kontakt" class="kontakt">
+    <h2>Uporządkujmy Twoją firmę w internecie</h2>
+    <p>Zadzwoń i opowiedz, co Cię męczy – zaproponuję, od czego warto zacząć. Wycena jest indywidualna.</p>
+    <div class="osoba">Krzysztofa Rajtarska</div>
+    <a class="btn" href="tel:+48535666234">📞 535 666 234</a>
+    <div class="info">💻 Cała Polska online · 📸 Sesje zdjęciowe: województwo łódzkie</div>
+  </section>
+
+  <footer>
+    © 2026 Krzysztofa Rajtarska · Strony internetowe · Automatyzacje
+  </footer>
+
+</body>
+</html>
