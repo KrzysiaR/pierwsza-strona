@@ -1,0 +1,10 @@
+# hasła i klucze nigdy nie trafiają na GitHub
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# śmieci systemowe
+Thumbs.db
+desktop.ini
+.DS_Store
